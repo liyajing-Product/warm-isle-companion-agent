@@ -1,0 +1,61 @@
+/* Listening by the lake is an information page; the doorway remains its own scene. */
+.login{background:#cbd1cd}
+.login .login-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.login:after{background:linear-gradient(#ece9e328,transparent 50%,#637d7c15)}
+.login .login-heading{top:6.9%;color:#3e5458;text-shadow:0 1px 14px #f6eee4b0}
+.login .login-heading .tiny{font-size:10px;letter-spacing:3px}
+.login .login-heading h2{font-size:40px;line-height:1;margin:6px 0 0;letter-spacing:9px;text-indent:9px}
+.login .login-heading p{display:none;font:9px 'Noto Sans SC',sans-serif;letter-spacing:2.5px;margin-top:7px;opacity:.8}
+.login .login-bottom{left:24px;right:24px;bottom:5%;filter:drop-shadow(0 10px 16px #3d535327)}
+.login .paper-card{background:#f6f0e3f5;border:0;border-radius:27px 18px 25px 22px/16px 28px 20px 29px;box-shadow:none;padding:24px 25px 20px;clip-path:polygon(2% 2%,24% 0,51% 1%,80% 0,98% 2%,99% 28%,98.8% 53%,100% 78%,97.5% 98%,74% 99.4%,48% 98.7%,23% 100%,2% 98%,0 74%,1% 49%,0 25%);color:#465957}
+.login .card-kicker{color:#87948b;font-size:9px;letter-spacing:3px}
+.login .paper-card h3{font-size:26px;color:#465957;margin:12px 0 8px}
+.login .paper-card p{font-size:11px;line-height:1.9;color:#879083;margin-bottom:17px}
+.login .name-field{border:1px solid #aeb8a5;border-radius:11px;background:#fffcf3a8;color:#7e8c7e;padding:9px 12px}
+.login .name-field input{color:#4d615b;font-size:21px}
+.login .name-field:focus-within{outline:2px solid #83978b55;outline-offset:2px}
+.login .primary{background:#61746d;border-color:#52665e;border-radius:14px 12px 15px 11px;font-size:22px;margin-top:14px;padding:11px;color:#fff9e9}
+.login .primary:hover{background:#52685e}
+.login .card-features{color:#8d9787;margin-top:15px;font-size:9px}
+.login .privacy{color:#4d6263;font-size:8px;margin-top:13px;text-shadow:0 1px 6px #f6f1e3;letter-spacing:.3px}
+.phone:has(#login:not([hidden])) .status{color:#45585a}
+.phone:has(#login:not([hidden])) .home-indicator{background:#4f6260;opacity:.55}
+
+/* Smaller ginger kitten. Each pose retains the same floor contact point. */
+.painted-props .painted-cat{transform-origin:0 0;animation:none;transform:translate(var(--cat-x),var(--cat-y)) scale(var(--cat-sx),var(--cat-sy))}
+.painted-props .cat-sleep-art{--cat-x:6.97%;--cat-y:21.38%;--cat-sx:.6667;--cat-sy:.7128}
+.painted-props .cat-awake-art,.painted-props .cat-meow-art{--cat-x:9.38%;--cat-y:31.17%;--cat-sx:.576;--cat-sy:.556}
+.painted-props .cat-blink-art{--cat-x:4.71%;--cat-y:14.74%;--cat-sx:.8;--cat-sy:.8}
+.home:not(.cat-awake) .painted-props .cat-sleep-art{animation:ginger-sleep 4.8s ease-in-out infinite}
+.cat-waking .painted-props .cat-awake-art,.cat-waking.cat-meowing .painted-props .cat-meow-art{animation:ginger-rise .75s ease-out both}
+.cat-waking:not(.cat-meowing) .painted-props .cat-meow-art{animation:none;opacity:0}
+.cat-hotspot{left:12%;top:64.5%;width:23%;height:10%}
+.cat-awake .cat-hotspot{top:58%;height:16%}
+@keyframes ginger-sleep{0%,100%{transform:translate(var(--cat-x),var(--cat-y)) scale(var(--cat-sx),var(--cat-sy))}50%{transform:translate(var(--cat-x),calc(var(--cat-y) - .12%)) scale(var(--cat-sx),calc(var(--cat-sy) + .001))}}
+@keyframes ginger-rise{from{opacity:0;transform:translate(var(--cat-x),calc(var(--cat-y) + 1%)) scale(var(--cat-sx),calc(var(--cat-sy) * .98))}to{opacity:1;transform:translate(var(--cat-x),var(--cat-y)) scale(var(--cat-sx),var(--cat-sy))}}
+
+/* Welcome and idle eye blink use painted variants of the accepted character. */
+.character-response{mask-image:none;clip-path:inset(49% 30% 30% 36%);transition:opacity .28s ease;animation:none}
+.character-greeting .character-response{animation:none;opacity:1}
+.character-greeting .character-hotspot{cursor:pointer}
+.companion-blink{position:absolute;inset:0;width:100%;height:92%;pointer-events:none;z-index:3;opacity:0;mask-image:radial-gradient(ellipse 4.2% 1.5% at 49.3% 58.4%,#000 65%,transparent 98%)}
+.companion-blink img{width:100%;height:100%;object-fit:fill}
+.companion-blinking:not(.character-greeting) .companion-blink{opacity:1}
+.companion-welcome{position:absolute;left:19%;right:16%;top:38.2%;z-index:7;background:#fffaf1f5;color:#78664b;border:1px solid #c4b495;border-radius:20px 17px 22px 18px;font-family:var(--hand);font-size:16px;line-height:1.35;padding:8px 14px;box-shadow:0 3px 10px #745a3812;animation:none}
+.companion-welcome:after{content:'';position:absolute;width:10px;height:10px;background:#fffaf1;border-right:1px solid #c4b495;border-bottom:1px solid #c4b495;left:57%;bottom:-6px;transform:rotate(45deg)}
+
+@keyframes companion-welcome{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* Falling flakes stay behind the casements and the curtains. */
+.snowfall{position:absolute;left:34.2%;top:20.6%;width:34.4%;height:25.1%;overflow:hidden;pointer-events:none;z-index:0;transition:opacity .8s}
+.snowfall i{position:absolute;top:-5%;left:var(--x);width:var(--size);height:var(--size);background:#fffdf5;border-radius:50%;box-shadow:0 0 2px #fffefa99;animation:snowfall-v10 var(--fall) linear var(--delay) infinite}
+.curtains-closed .snowfall{opacity:0}
+@keyframes snowfall-v10{0%{top:-5%;opacity:0;transform:translateX(0)}12%{opacity:.85}85%{opacity:.75}100%{top:105%;opacity:0;transform:translateX(var(--drift))}}
+.music-toggle{position:absolute;left:65px;top:8.6%;width:34px;height:34px;display:grid;place-items:center;padding:7px;border:1px solid #b9a98c66;background:#fbf7ebaa;color:#8b7754;border-radius:50%;z-index:8}
+.music-toggle .drawn-icon{width:21px;height:21px}
+.music-slash{display:none}
+.music-toggle.muted .music-slash{display:block}
+.music-toggle.muted{opacity:.65}
+
+@media(max-height:730px){.login .paper-card{padding:18px 23px 16px}.login .paper-card p{margin-bottom:12px}.login .paper-card h3{font-size:24px;margin:9px 0 6px}.login .card-features{margin-top:12px}.login .login-bottom{bottom:4.5%}.login .login-heading{top:8%}.login .login-heading h2{font-size:37px}.login .login-heading .tiny{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.painted-props .painted-cat,.cat-waking .painted-props .painted-cat,.companion-welcome{animation:none}.snowfall i{animation:none;opacity:.6;top:var(--x)}.companion-blink{display:none}}

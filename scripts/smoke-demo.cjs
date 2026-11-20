@@ -1,0 +1,63 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const Module = require('node:module');
+const assert = require('node:assert/strict');
+const ts = require('typescript');
+const resolve = Module._resolveFilename;
+Module._resolveFilename = function(id, parent, ...rest) {
+  return resolve.call(this, id.startsWith('@/') ? path.resolve(__dirname, '../src', id.slice(2)) : id, parent, ...rest);
+};
+require.extensions['.ts'] = function(mod, filename) {
+  mod._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021 } }).outputText, filename);
+};
+const storage = new Map();
+global.localStorage = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
+const { demoRequest: request } = require('../src/lib/demo-api.ts');
+const post = (url, body, method = 'PATCH') => request(url, { method, body: JSON.stringify(body) });
+(async () => {
+  const first = await request('/api/state');
+  assert.equal(first.friends.length, 6);
+  assert.equal(first.catalog.length, 21);
+  assert.equal(first.inventory.length, 3);
+  assert.equal(first.unread, 1);
+  await post('/api/profile', { name: '小组体验', city: '上海' });
+  const inbox = await request('/api/postcards');
+  const giftCard = inbox.inbox.find(c => c.giftItemId);
+  await post(`/api/postcards/${giftCard.id}`, { action: 'read' });
+  const claimed = await post(`/api/postcards/${giftCard.id}`, { action: 'claim' });
+  await assert.rejects(post(`/api/postcards/${giftCard.id}`, { action: 'claim' }));
+  await post('/api/inventory', { id: claimed.gift.invId, placed: true, x: 60, y: 70 });
+  const saved = await request('/api/state');
+  assert.equal(saved.profile.name, '小组体验');
+  assert.equal(saved.unread, 0);
+  assert.equal(saved.inventory.length, 4);
+  assert.equal(saved.inventory.find(i => i.invId === claimed.gift.invId).x, 60);
+  const send = await post('/api/postcards', { friendId: 'aoi', message: '今天有点累，想听听你那里的风。', style: 'leaf', stamp: 'sprout' }, 'POST');
+  assert.equal((await request('/api/postcards')).sent.length, 2);
+  assert.equal((await request('/api/postcards/summary')).unread, 0);
+  const realNow = Date.now;
+  Date.now = () => realNow() + (send.replyEta + 1) * 1000;
+  assert.equal((await request('/api/postcards/summary')).unread, 1);
+  assert.equal((await request('/api/postcards')).inbox.length, 3);
+  const aiReply = (await request('/api/postcards')).inbox.find(c => c.aiGenerated);
+  assert.ok(aiReply.message.includes('今天有点累，想听听你那里的风。'));
+  assert.ok(aiReply.message.includes('非真人'));
+  const { hasRiskSignal, demoSupportReply, draftLetter } = require('../src/lib/ai-demo.ts');
+  assert.equal(hasRiskSignal('我不想活了'), true);
+  assert.equal(hasRiskSignal('今天工作有点累'), false);
+  assert.ok(demoSupportReply('Aoi', '被领导批评了').includes('脑子里可能一直在重播那一刻'));
+  assert.ok(draftLetter('我很委屈', '难过').includes('我很委屈'));
+  Date.now = realNow;
+  assert.ok(storage.size);
+  // Reload the data layer as if the page had refreshed.
+  delete require.cache[require.resolve('../src/lib/demo-api.ts')];
+  const reload = require('../src/lib/demo-api.ts').demoRequest;
+  assert.equal((await reload('/api/state')).profile.city, '上海');
+  // A separate browser has its own independent profile and inventory.
+  storage.clear();
+  delete require.cache[require.resolve('../src/lib/demo-api.ts')];
+  const other = require('../src/lib/demo-api.ts').demoRequest;
+  assert.equal((await other('/api/state')).profile.name, '旅人');
+  assert.equal((await other('/api/state')).inventory.length, 3);
+  console.log('PASS: onboarding, mailbox, gift claim, duplicate protection, placement, delayed replies, persistence, independent visitors');
+})().catch(error => { console.error(error); process.exitCode = 1; });

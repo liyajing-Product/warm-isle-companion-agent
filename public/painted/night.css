@@ -1,0 +1,100 @@
+/* Shared cabin buttons sit together without covering the painted brand. */
+.cabin-corner-actions {
+  position: absolute;
+  z-index: 8;
+  top: 3.2%;
+  left: 23px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cabin-corner-actions > button {
+  position: static;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border: 1px solid #b9a98c66;
+  border-radius: 50%;
+  color: #8b7754;
+  background: #fbf7ebaa;
+}
+.cabin-corner-actions > button .drawn-icon { width: 20px; height: 20px; }
+.cabin-corner-actions #decorate-toggle[aria-pressed="true"] { background: #dce0ca; color: #516345; border-color: #a6ad91; }
+@media(max-width:350px) {
+  .cabin-corner-actions { left: 14px; gap: 4px; }
+  .cabin-corner-actions > button { width: 28px; height: 28px; padding: 4px; }
+  .cabin-corner-actions > button .drawn-icon { width: 18px; height: 18px; }
+}
+
+[data-warm-theme="night"] { color-scheme: dark; --ink: #e8edf1; --cream: #1b2430; }
+[data-warm-theme="night"] :is(body,.phone,.home,.arrival,.login) { background: #10151c; color: #e8edf1; }
+[data-warm-theme="night"] .home .room { background: #10151c; filter:none; }
+.room > .room-night-art {
+  filter: url(#cabin-night-pigment);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+[data-warm-theme="night"] .room > .room-night-art { opacity: 1; }
+[data-warm-theme="night"] .room .fire-life { opacity:.9; mix-blend-mode:normal; }
+[data-warm-theme="night"] .room :is(.character-response img,.companion-blink img) { filter:url(#cabin-night-pigment); }
+[data-warm-theme="night"] .painted-props :is(.painted-window,.painted-night) { filter:url(#clean-cutout) brightness(.44) saturate(.75) hue-rotate(9deg); }
+[data-warm-theme="night"] .painted-props :is(.painted-curtain,.painted-curtain-closed) { filter:url(#clean-cutout) brightness(.58) saturate(.65); }
+[data-warm-theme="night"] .painted-props .painted-cat { filter:brightness(.64) saturate(.72); }
+[data-warm-theme="night"] .lamp-off .painted-props .painted-lamp { filter:url(#clean-cutout) brightness(.53) saturate(.60); }
+[data-warm-theme="night"] .home-header { color:#e8edf1; }
+[data-warm-theme="night"] .home-header p { color:#adb9c6; }
+[data-warm-theme="night"] :is(.cabin-corner-actions>button,#lighting-toggle) { color:#e8edf1; background:#233141f2; border-color:#62778d; }
+[data-warm-theme="night"] .cabin-corner-actions #decorate-toggle[aria-pressed="true"] { color:#e4efe9; background:#34504d; border-color:#83a99e; }
+[data-warm-theme="night"] #lighting-toggle { color:#d7b78c; }
+[data-warm-theme="night"] .companion-welcome { color:#e8edf1; background:#24303d; border-color:#5d7287; }
+[data-warm-theme="night"] .companion-welcome::after { background:#24303d; border-color:#5d7287; }
+[data-warm-theme="night"] :is(.login-scene,.entrance-art) { filter:url(#cabin-night-pigment); }
+[data-warm-theme="night"] .login::before { background:linear-gradient(#10151c,#10151c00); }
+[data-warm-theme="night"] .login::after { background:transparent; }
+[data-warm-theme="night"] #welcome-paper-wash stop:first-child { stop-color:#28384a; }
+[data-warm-theme="night"] #welcome-paper-wash stop:last-child { stop-color:#1b2430; }
+[data-warm-theme="night"] .welcome-paper>path:last-child { stroke:#687e95; }
+[data-warm-theme="night"] .login :is(#welcome-title,.paper-card .welcome-copy,.name-field input) { color:#e8edf1; }
+[data-warm-theme="night"] .login :is(.card-kicker,.paper-card .welcome-english,.name-field,.card-features,.privacy) { color:#adb9c6; }
+[data-warm-theme="night"] .login .name-field { background:#131c26; border-color:#506781; }
+[data-warm-theme="night"] .login .primary { color:#111820; background:#d7b78c; border-color:#a48a69; box-shadow:3px 4px #0b111a7a; }
+[data-warm-theme="night"] .login .primary:hover { background:#e4c69d; }
+[data-warm-theme="night"] .login-footnote { color:#e8edf1; background:#1b2430f0; }
+[data-warm-theme="night"] .login :is(.listening-hint,.privacy) { text-shadow:none; }
+[data-warm-theme="night"] :is(button,input):focus-visible { outline-color:#d7b78c; }
+
+/* Reflect the warm reading light on the original character, not the room. */
+.room::before,
+.character-response::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("assets/room-day-v8.png") 0 0 / 100% 100% no-repeat;
+  filter: url(#cabin-ip-pigment);
+  clip-path: url(#cabin-ip-outline);
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+.room::before { height: 92%; z-index: 1; }
+.character-response::after {
+  background-image: url("assets/ip-greet-v10.png");
+  clip-path: url(#cabin-ip-wave-outline);
+}
+[data-warm-theme="night"] .room::before,
+[data-warm-theme="night"] .character-response::after { opacity: 1; }
+[data-warm-theme="night"] .room .companion-blink img { filter: url(#cabin-ip-pigment); }
+
+:is(.home, .home-header, .home-header p, .cabin-corner-actions > button, #lighting-toggle) {
+  transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room > .room-night-art, .room::before, .character-response::after,
+  :is(.home, .home-header, .home-header p, .cabin-corner-actions > button, #lighting-toggle) {
+    transition-duration: 0s;
+  }
+}

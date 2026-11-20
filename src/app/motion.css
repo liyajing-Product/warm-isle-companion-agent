@@ -1,0 +1,42 @@
+.isle-product {
+  --scene-duration: 280ms;
+  --scene-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.painted-cabin {
+  transition: opacity var(--scene-duration) var(--scene-ease), visibility 0s;
+}
+
+.painted-cabin[data-visible="false"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition-delay: 0s, var(--scene-duration);
+}
+
+.isle-product :is(.isle-page, .ai-body, .mail-reading-overlay, .postcard-overlay) {
+  overscroll-behavior-y: contain;
+}
+
+.isle-product :is(.isle-page, .isle-nav > div, .cabin-sound-entry, .isle-ai-entry > button) {
+  transition: background-color 320ms ease, border-color 320ms ease, color 320ms ease;
+}
+
+.isle-nav button {
+  transition: transform 160ms var(--scene-ease), color 200ms ease;
+}
+
+.sanctuary-painted {
+  transition: filter 320ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isle-product {
+    --scene-duration: 0ms;
+  }
+
+  .isle-product :is(.isle-page, .isle-nav button, .isle-nav > div, .cabin-sound-entry, .isle-ai-entry > button, .sanctuary-painted, .ai-sheet),
+  .isle-product .isle-nav button > span {
+    transition-duration: 0s;
+  }
+}

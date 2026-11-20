@@ -1,0 +1,35 @@
+/* An illustrated welcome letter, centered independently of the doorway animation. */
+.login{background:#eee3cd}
+.login .login-scene{object-fit:fill;object-position:center}
+.login:after{background:#6f614516}
+.login .login-bottom{inset:0;filter:none;display:block}
+.login .paper-card{position:absolute;left:21px;right:21px;top:50%;transform:translateY(-50%);padding:25px 27px 25px;background:none;border:0;border-radius:0;clip-path:none;box-shadow:none;isolation:isolate;color:#5b503d}
+.welcome-paper{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+.login .card-kicker{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;font-size:10px;letter-spacing:2px;color:#9c8f76}
+.login .card-kicker>span{height:1px;width:23px;background:#c0b69e;transform:rotate(-1deg)}
+.login .card-kicker .drawn-icon{width:15px;height:15px}
+.login #welcome-title{font-family:var(--hand);font-size:53px;font-weight:400;line-height:1.12;letter-spacing:7px;text-indent:7px;text-align:center;margin:14px 0 7px;color:#4c4232}
+.login .paper-card .welcome-english{font-family:'Caveat',Georgia,cursive;font-style:italic;font-size:15px;line-height:1.25;letter-spacing:.1px;text-align:center;color:#a09070;margin:0 -10px 18px}
+.login .paper-card .welcome-copy{font-size:13.5px;line-height:1.95;text-align:justify;letter-spacing:.15px;color:#7a715f;margin:0 0 17px}
+.login .name-field{font-size:10px;padding:7px 11px 6px;background:#fffdf699;border:1px solid #bfb198;border-radius:8px 10px 7px 9px;color:#9a8a6f}
+.login .name-field input{font-size:21px;line-height:1.25;padding-top:2px;color:#635941}
+.login .name-field:focus-within{outline-color:#c7835455}
+.login .primary{border:1.5px solid #74624a;border-radius:5px 3px 6px 4px/3px 6px 3px 5px;background:#c77751;color:#fff9e9;box-shadow:3px 4px #78664735;font-size:25px;letter-spacing:2px;line-height:1.1;gap:10px;margin:17px auto 0;padding:12px 8px;width:92%;position:relative}
+.login .primary:before{content:'';position:absolute;inset:-2px;border:1px solid #7d604988;border-radius:3px 4px 2px 6px;transform:rotate(-.4deg);pointer-events:none}
+.login .primary:hover{background:#b96c49;transform:translateY(-1px)}
+.login .primary .drawn-icon{width:23px;height:23px}
+.login .card-features{display:flex;justify-content:center;gap:22px;color:#a29478;font-size:11px;letter-spacing:0;margin:20px -8px 0}
+.login .card-features span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.login .card-features .drawn-icon{width:17px;height:17px;color:#c77751}
+.login .card-features span:last-child .drawn-icon{color:#9c91b2}
+.login-footnote{position:absolute;left:24px;right:24px;bottom:3.6%;text-align:center;color:#81785f;background:#fff9e8ba;border-radius:9px;padding:7px 5px}
+.login .listening-hint{font-size:9px;line-height:1.8;letter-spacing:.6px;margin:0 0 5px;text-shadow:0 1px 4px #fff5da}
+.login .privacy{font-size:8px;letter-spacing:.2px;line-height:1.7;margin:0;color:#948970;text-shadow:0 1px 4px #fff5da}
+.phone:has(#login:not([hidden])) .status{color:#6b5e49}
+.phone:has(#login:not([hidden])) .home-indicator{background:#918166;opacity:.6}
+@media(max-width:480px){.login .paper-card{left:22px;right:22px}}
+@media(max-height:730px){.login .paper-card{padding:21px 25px}.login #welcome-title{font-size:46px;margin:11px 0 6px}.login .paper-card .welcome-english{font-size:14px;margin-bottom:13px}.login .paper-card .welcome-copy{font-size:12.5px;line-height:1.9;margin-bottom:13px}.login .primary{font-size:23px;padding:10px 8px;margin-top:14px}.login .card-features{margin-top:16px}.login-footnote{bottom:4.2%}}
+@media(max-height:620px){.login .paper-card{padding:17px 24px}.login #welcome-title{font-size:39px;margin:8px 0 5px}.login .paper-card .welcome-english{font-size:12px;margin-bottom:10px}.login .paper-card .welcome-copy{font-size:11.5px;line-height:1.8;margin-bottom:11px}.login .name-field{padding:5px 10px}.login .name-field input{font-size:18px}.login .primary{font-size:21px;padding:9px;margin-top:12px}.login .card-features{font-size:9px;margin-top:12px}.login .listening-hint{font-size:7px}.login .privacy{font-size:7px}}
+/* Keep system status legible over the illustrated bookshelf. */
+.login:before{content:'';position:absolute;inset:0 0 auto;height:45px;background:linear-gradient(#fff5dfc9,#fff5df00);pointer-events:none;z-index:1}
+@media(max-height:730px){.login .login-scene{height:102%;transform:translateY(-2%)}}

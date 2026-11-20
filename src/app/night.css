@@ -1,0 +1,102 @@
+/* Warm Isle at night: blue-black paper, soft ink, and lamplight accents. */
+:root[data-warm-theme="night"] {
+  color-scheme: dark;
+  --night-base: #10151c;
+  --night-paper: #1b2430;
+  --night-raised: #24303d;
+  --night-field: #131c26;
+  --night-line: #495969;
+  --night-active: #2c3e50;
+  --night-ink: #e8edf1;
+  --night-muted: #adb9c6;
+  --night-amber: #d7b78c;
+  --night-sage: #aabfb6;
+  --night-on-accent: #111820;
+  --color-ink: var(--night-ink);
+  --color-ink-soft: var(--night-muted);
+  --color-cream: var(--night-base);
+  --color-paper: var(--night-paper);
+  --color-terra: var(--night-amber);
+  --color-sage: var(--night-sage);
+  --color-dusty: #abc7d2;
+  --color-butter: #ddc89e;
+}
+
+[data-warm-theme="night"] :is(body,.isle-product,.isle-page,.painted-cabin) { background-color: var(--night-base); color: var(--night-ink); }
+[data-warm-theme="night"] .isle-page { background-image: radial-gradient(ellipse at 20% 8%,#29384966,transparent 46%),url('/img/paper-fiber.svg'); }
+[data-warm-theme="night"] .phone-stage { background: radial-gradient(ellipse at 50% 25%,#293646,#151d27 65%,#0d1218); color: var(--night-ink); }
+[data-warm-theme="night"] .iphone { background: linear-gradient(130deg,#50647b,#344455 30%,#202c3a 67%,#3e4f62); box-shadow: 0 0 0 1px #627488,inset 0 0 0 3px #405063,0 26px 54px #080c13a0; }
+[data-warm-theme="night"] .iphone::before { border-color:#3b4959; box-shadow:inset 0 0 0 4px #263444; }
+[data-warm-theme="night"] .iphone-screen { background:var(--night-base); outline-color:#526478; }
+[data-warm-theme="night"] :is(.iphone-status,.iphone-home) { background: var(--night-base); color:var(--night-ink); }
+[data-warm-theme="night"] .iphone-home span { background:#8e9eb0; }
+[data-warm-theme="night"] .iphone-island { background:#080d14; box-shadow:0 0 0 1px #344253; }
+[data-warm-theme="night"] .iphone-button { background:#52677e; box-shadow:0 0 0 1px #60788e; }
+[data-warm-theme="night"] .phone-caption { color: var(--night-muted); }
+
+[data-warm-theme="night"] :is(.paper-card,.collection-page .grid-cols-3>button) {
+  background-color:var(--night-paper);
+  background-image:linear-gradient(135deg,#d0e5fa07,#080f1919),url('/img/paper-fiber.svg');
+  border-color:var(--night-line);
+}
+[data-warm-theme="night"] :is(.sketch,.sketch-b,.sketch-c,.sketch-in) { border-color:var(--night-line); }
+[data-warm-theme="night"] .shadow-doodle { box-shadow:1px 3px 0 #080e164d,0 5px 14px #090f1780; }
+[data-warm-theme="night"] :is(.isle-page h2,.friend-copy h3,.traveller-id b,.drift-map h3,.mailbox-page .mail-grid>button .font-hand) { color:var(--night-ink); }
+[data-warm-theme="night"] :is(.page-caption,.page-overline,.drift-map p,.traveller-id span,.identity-fields label,.section-annotation,.section-annotation small,.friend-copy>div>span,.friend-copy p,.friend-copy .friend-vibe,.drift-foot,.mailbox-page>div>p,.mailbox-page .mail-grid>button>p,.collection-page>div>p) { color: var(--night-muted); }
+[data-warm-theme="night"] :is(.drift-map button,.traveller-id>button,.letter-send) { color:var(--night-amber); border-color:var(--night-line); }
+[data-warm-theme="night"] .drift-map { background:linear-gradient(115deg,#24313f,#263844); border-color:var(--night-line); }
+[data-warm-theme="night"] .drift-map>img { mix-blend-mode:normal; opacity:.65; filter:brightness(.7) saturate(.55); }
+[data-warm-theme="night"] .friend-stamp { border-color:var(--night-line); }
+[data-warm-theme="night"] .friend-stamp svg { filter:brightness(1.35) saturate(.76); }
+[data-warm-theme="night"] :is(.identity-fields input,.postcard-overlay select) { color:var(--night-ink); background:var(--night-field); border-color:var(--night-line); }
+
+[data-warm-theme="night"] .isle-product>header { background:linear-gradient(#10151c 46%,#10151ce8 77%,#10151c00); }
+[data-warm-theme="night"] .isle-product>header button { background:var(--night-paper); color:var(--night-ink); border-color:var(--night-line); }
+[data-warm-theme="night"] .isle-product>header button span.rounded-full { background:var(--night-amber); color:var(--night-on-accent); }
+[data-warm-theme="night"] .isle-nav>div { background:#1b2430f2; border-color:var(--night-line); }
+[data-warm-theme="night"] .isle-nav button.text-terra { color:var(--night-amber); }
+[data-warm-theme="night"] .isle-nav button.text-terra>span:first-child { background:var(--night-active); }
+[data-warm-theme="night"] .cabin-sound-entry { color:var(--night-ink); background:#1b2430eb; border-color:#586c81; }
+[data-warm-theme="night"] .isle-ai-entry>button { color:var(--night-ink); background:#24303df5; border-color:var(--night-line); }
+[data-warm-theme="night"] .isle-ai-entry svg { color:var(--night-amber); }
+[data-warm-theme="night"] .isle-ai-entry small { color:#dfebe6; background:#304740; }
+
+[data-warm-theme="night"] .collection-note-entry { color:var(--night-sage); background:#263a37; border-color:#50706a; }
+[data-warm-theme="night"] .collection-note-entry b { color:#dbebe4; }
+[data-warm-theme="night"] .collection-note-entry small { color:#afc7be; }
+[data-warm-theme="night"] .mailbox-page .mail-grid>button .bg-terra,
+[data-warm-theme="night"] .postcard-overlay .bg-terra { background:var(--night-amber); }
+[data-warm-theme="night"] .isle-product .text-cream { color:var(--night-ink); }
+[data-warm-theme="night"] .isle-product :is(.bg-terra,.bg-dusty,.bg-sage,[class~="bg-dusty/80"]).text-cream { color:var(--night-on-accent); }
+[data-warm-theme="night"] [class~="text-[#9a7420]"] { color:var(--night-amber); }
+[data-warm-theme="night"] :is(.postcard-overlay,.mail-reading-overlay,.ai-overlay) { background:#080d15b8; }
+[data-warm-theme="night"] .postcard-overlay>div>div { border-color:var(--night-line); box-shadow:0 12px 34px #0a1018ba; }
+[data-warm-theme="night"] .postcard-overlay textarea { color:inherit; }
+[data-warm-theme="night"] .postcard-overlay textarea::placeholder { color:var(--night-muted); opacity:.85; }
+
+[data-warm-theme="night"] .sanctuary-page { background:#172331; }
+[data-warm-theme="night"] .sanctuary-painted { filter:brightness(.73) saturate(.76); background-color:#263746; }
+[data-warm-theme="night"] .sanctuary-shade { background:linear-gradient(#19263580,#19263500 34%,#15202d65 66%,#121b27e0); }
+[data-warm-theme="night"] :is(.sanctuary-title button,.sanctuary-page>button,.isle-product .sanctuary-controls>button) { background:#202c3af2; border-color:#74889a; color:var(--night-ink); }
+[data-warm-theme="night"] .sanctuary-controls button[aria-pressed="true"] { border-color:var(--night-amber); }
+
+[data-warm-theme="night"] :is(.ai-paper,.ai-exit-dialog) { background-color:var(--night-paper); color:var(--night-ink); border-color:var(--night-line); }
+[data-warm-theme="night"] .ai-exit-dialog::backdrop { background:#080d15a6; }
+[data-warm-theme="night"] :is(.ai-header h2,.ai-lead,.ai-card h3,.ai-body,.ai-vent .ai-bubble,.vent-consent,.vent-retry,.ai-sheet-overlay .ai-header>button) { color:var(--night-ink); }
+[data-warm-theme="night"] :is(.ai-header span,.ai-tabs button,.ai-hint,.ai-card label,.ai-vent .ai-bubble small,.vent-meta,.ai-vent .ai-disclaimer,.ai-disclaimer) { color:var(--night-muted); }
+[data-warm-theme="night"] :is(.ai-tabs,.ai-avatar,.ai-card) { border-color:var(--night-line); }
+[data-warm-theme="night"] .ai-tabs button.active { color:var(--night-amber); background:var(--night-active); }
+[data-warm-theme="night"] .ai-tabs button.active::after { background:var(--night-amber); }
+[data-warm-theme="night"] .ai-sheet-grip { color:#8b9cac; }
+[data-warm-theme="night"] .ai-avatar { background-color:#364653; }
+[data-warm-theme="night"] :is(.ai-card,.ai-bubble,.ai-secondary,.ai-exit-actions .ai-secondary) { background:var(--night-raised); color:var(--night-ink); border-color:var(--night-line); }
+[data-warm-theme="night"] .ai-bubble.mine { background:#283c3e; color:#dcece8; border-color:#4d6c68; }
+[data-warm-theme="night"] :is(.ai-card input,.ai-card textarea,.vent-input-shell) { background:var(--night-field); color:var(--night-ink); border-color:var(--night-line); }
+[data-warm-theme="night"] .ai-vent .ai-composer textarea { color:var(--night-ink); }
+[data-warm-theme="night"] .ai-vent .ai-composer textarea::placeholder { color:var(--night-muted); }
+[data-warm-theme="night"] :is(.ai-primary,.ai-exit-actions .ai-primary) { background:var(--night-sage); color:var(--night-on-accent); border-color:var(--night-sage); }
+[data-warm-theme="night"] :is(.ai-inline,.postcard-overlay .ai-inline,.postcard-overlay .ai-draft) { background:#283e3c; color:#dbebe5; border-color:#52706a; }
+[data-warm-theme="night"] .ai-draft button { background:#35504e; color:#e4efea; border-color:#608078; }
+[data-warm-theme="night"] .ai-link { color:var(--night-amber); }
+[data-warm-theme="night"] .ai-warning { background:#343038; border-color:#8a765e; color:#efdbc0; }
+[data-warm-theme="night"] :is(.isle-product button:focus-visible,.ai-sheet-grip:focus-visible,.vent-input-shell:focus-within) { outline-color:var(--night-amber); }
