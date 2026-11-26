@@ -1,5 +1,9 @@
 # 暖屿 Warm Isle · 小组体验版
 
+## 在线 Demo
+
+[打开暖屿方案 A 交互 Demo](https://warm-isle-group-experience.liyajing1993.chatgpt.site/)
+
 这是原项目的独立分享副本；上级目录内的原始源码未改动。
 
 ## 适配内容
